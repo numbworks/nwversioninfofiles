@@ -6,7 +6,7 @@ Contact: numbworks@gmail.com
 | Date | Author | Description |
 |---|---|---|
 | 2026-05-11 | numbworks | Created. |
-| 2026-05-11 | numbworks | Last update (2.0.0). |
+| 2026-07-05 | numbworks | Last update (2.0.1). |
 
 ## Introduction
 
@@ -50,7 +50,7 @@ root@e584fefc57f0:/# nwvinf \
  ##:. ###: ##: ##: ##::. ## ##:::: ##:: ##:. ###: ##:::::::
  ##::. ##:. ###. ###::::. ###::::'####: ##::. ##: ##:::::::
 ..::::..:::...::...::::::...:::::....::..::::..::..::::::::
-****************************************Version: 2.0.0*****
+****************************************Version: 2.0.1*****
 
 company_name: 'numbworks'
 file_description: 'An app that does something.'
@@ -89,7 +89,6 @@ root@e584fefc57f0:/# nwvinf \
 	--original_filename "app.exe" \
 	--verify
 ```
-
 
 ## Markdown Toolset
 
