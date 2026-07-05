@@ -6,7 +6,7 @@ Contact: numbworks@gmail.com
 | Date | Author | Description |
 |---|---|---|
 | 2026-01-21 | numbworks | Created. |
-| 2026-05-11 | numbworks | Last update (2.0.0). |
+| 2026-07-05 | numbworks | Last update (2.0.1). |
 
 ## Introduction
 
@@ -29,17 +29,17 @@ Here three examples of Version Info Files and the template used by this library:
 3. [versioninfofile_example3.txt](ExampleFiles/versioninfofile_example3.txt)
 4. [versioninfofile_template.txt](ExampleFiles/versioninfofile_template.txt)
 
-## See Also: `developmentguide`
-
-To get started with this project as a developer, please give a look to the following document:
-
-- [docs-developmentguide-python.md](SeeAlso-developmentguide/docs-developmentguide-python.md)
-
 ## See Also: `asciibannermanager`
 
 This project includes portions of the `asciibannermanager` project, which is documented here:
 
 - [docs-asciibannermanager.md](SeeAlso-asciibannermanager/docs-asciibannermanager.md)
+
+## See Also: `developerguide`
+
+To get started with this project as a developer, please give a look to the following document:
+
+- [docs-developerguide-python.md](SeeAlso-developerguide/docs-developerguide-python.md)
 
 ## See Also: `nwbuilders`
 
