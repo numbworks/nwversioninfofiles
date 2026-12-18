@@ -10,6 +10,31 @@
             "console": "integratedTerminal",
             "args": [],
             "justMyCode": true
+        },
+        {
+            "name": "Debug: nwversioninfofilescli (args)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/nwversioninfofilescli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--company_name",
+                "Some Corporation",
+                "--file_description",
+                "software 3.4",
+                "--file_version",
+                "10.0.19041",
+                "--legal_copyright",
+                "© 2026 Some Corporation. All rights reserved.",
+                "--original_filename",
+                "software.exe",
+                "--product_name",
+                "software",
+                "--output_path",
+                "/home/versioninfofile.txt",
+                "--verify"
+            ],
+            "justMyCode": true
         }
     ]
 }
