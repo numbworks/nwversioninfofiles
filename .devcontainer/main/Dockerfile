@@ -13,9 +13,9 @@ RUN wget https://github.com/jgm/pandoc/releases/download/3.4/pandoc-3.4-1-amd64.
 RUN pip install mypy==1.13.0
 RUN pip install radon==6.0.1
 RUN pip install pylint==3.3.3
-RUN pip install 'git+https://github.com/numbworks/nwpackageversions.git@v2.0.0#egg=nwpackageversions&subdirectory=src'
-RUN pip install 'git+https://github.com/numbworks/nwcommitaverages.git@v2.0.0#egg=nwcommitaverages&subdirectory=src'
-RUN pip install 'git+https://github.com/numbworks/nwdocstringchecking.git@v2.0.0#egg=nwdocstringchecking&subdirectory=src'
+RUN pip install nwpackageversions==2.0.1
+RUN pip install nwcommitaverages==2.1.0
+RUN pip install nwdocstringchecking==2.0.1
 
 # OTHERS
 RUN pip install --upgrade pip==26.0.1
