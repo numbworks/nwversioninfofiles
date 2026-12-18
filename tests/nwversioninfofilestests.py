@@ -2,7 +2,7 @@
 import unittest
 from parameterized import parameterized
 from typing import Tuple
-from unittest.mock import Mock, mock_open, patch
+from unittest.mock import mock_open, patch
 
 # LOCAL MODULES
 import sys, os
@@ -165,65 +165,72 @@ class VersionInfoFileWriterTestCase(unittest.TestCase):
             self.assertEqual(expected_message, vinf_writer.messages[0])
 class VersionInfoFileVerifierTestCase(unittest.TestCase):
 
-    @parameterized.expand([
-        ("Windows", True),
-        ("Linux", False),
-        ("Darwin", False)
-    ])
-    def test_iswindows_shouldreturnexpectedboolean_wheninvoked(self, system_name : str, expected : bool) -> None:
+    def setUp(self) -> None:
+        self.vinf_verifier : VersionInfoFileVerifier = VersionInfoFileVerifier()
+
+    def test_loadvinfcontent_shouldreturnexpectedstring_wheninvoked(self) -> None:
 
         # Arrange
-        vinf_verifier : VersionInfoFileVerifier = VersionInfoFileVerifier()
+        file_path : str = "test_folder/version_info_file.txt"
+        file_content : str = "VSVersionInfo(...)"
+        expected : str = file_content
 
-        with patch("platform.system", return_value = system_name):
+        with patch("builtins.open", mock_open(read_data = file_content.encode('utf-8'))):
 
             # Act
-            actual : bool = vinf_verifier._VersionInfoFileVerifier__is_windows()  # type: ignore
+            actual : str = self.vinf_verifier._VersionInfoFileVerifier__load_vinf_content(file_path = file_path)  # type: ignore
 
             # Assert
             self.assertEqual(expected, actual)
+
+    @parameterized.expand([
+        ("VSVersionInfo()", True),
+        ("InvalidContent", False),
+        ("", False)
+    ])
+    def test_isvinf_shouldreturnexpectedboolean_wheninvoked(self, content : str, expected : bool) -> None:
+
+        # Arrange
+        # Act
+        actual : bool = self.vinf_verifier._VersionInfoFileVerifier__is_vinf(content = content)  # type: ignore
+
+        # Assert
+        self.assertEqual(expected, actual)
 
     def test_tryverify_shouldreturntrueandaddsuccessmessage_whenonwindowsandfilecompliant(self) -> None:
 
         # Arrange
         file_path : str = "test_folder/version_info_file.txt"      
-        vinf_verifier : VersionInfoFileVerifier = VersionInfoFileVerifier()
-        mocked_lvi : Mock = Mock()
-
         expected_status : bool = True
-        expected_message : str = "The provided Version Info File ('test_folder/version_info_file.txt') is compliant with PyInstaller."
+        expected_message : str = "The provided Version Info File ('test_folder/version_info_file.txt') is compliant."
 
-        with patch.object(vinf_verifier, "_VersionInfoFileVerifier__is_windows", return_value = True), \
-             patch.dict('sys.modules', {'PyInstaller.utils.win32.versioninfo': Mock(load_version_info_from_text_file = mocked_lvi)}):
+        with patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_windows", return_value = True), \
+             patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__load_vinf_content", return_value = "VSVersionInfo()"), \
+             patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_vinf", return_value = True):
 
             # Act            
-            actual : bool = vinf_verifier.try_verify(file_path = file_path)
+            actual : bool = self.vinf_verifier.try_verify(file_path = file_path)
 
             # Assert
             self.assertEqual(expected_status, actual)
-            self.assertEqual(vinf_verifier.messages[0], expected_message)
-            mocked_lvi.assert_called_once_with(file_path)
+            self.assertEqual(self.vinf_verifier.messages[0], expected_message)
     def test_tryverify_shouldreturnfalseandadderrormessage_whenonwindowsandfilenotcompliant(self) -> None:
 
         # Arrange
         file_path : str = "test_folder/version_info_file.txt"      
-        vinf_verifier : VersionInfoFileVerifier = VersionInfoFileVerifier()
-        exception : Exception = Exception("Invalid format")
-        mocked_lvi : Mock = Mock(side_effect = exception)
-
         expected_status : bool = False
-        expected_message : str = "The provided Version Info File ('test_folder/version_info_file.txt') is not compliant with PyInstaller ('Invalid format')."
+        expected_message : str = "The provided Version Info File ('test_folder/version_info_file.txt') is not compliant."
 
-        with patch.object(vinf_verifier, "_VersionInfoFileVerifier__is_windows", return_value = True), \
-             patch.dict('sys.modules', {'PyInstaller.utils.win32.versioninfo': Mock(load_version_info_from_text_file = mocked_lvi)}):
+        with patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_windows", return_value = True), \
+             patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__load_vinf_content", return_value = "InvalidContent"), \
+             patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_vinf", return_value = False):
 
             # Act
-            actual : bool = vinf_verifier.try_verify(file_path = file_path)
+            actual : bool = self.vinf_verifier.try_verify(file_path = file_path)
 
             # Assert
             self.assertEqual(expected_status, actual)
-            self.assertEqual(vinf_verifier.messages[0], expected_message)
-            mocked_lvi.assert_called_once_with(file_path)
+            self.assertEqual(self.vinf_verifier.messages[0], expected_message)
     def test_tryverify_shouldreturnfalseandaddmessage_whennotonwindows(self) -> None:
 
         # Arrange

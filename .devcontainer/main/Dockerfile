@@ -1,8 +1,6 @@
 FROM python:3.12.5-bookworm
 
 # MODULE DEPENDENCIES
-RUN pip install pyinstaller==6.11.1
-
 # JUPYTER NOTEBOOK
 # UNIT TESTING
 RUN pip install coverage==7.6.4
