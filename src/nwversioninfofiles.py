@@ -7,11 +7,26 @@ Alias: nwvinf
 # GLOBAL MODULES
 import platform
 import os
+from enum import StrEnum
 from typing import Tuple
 
 # LOCAL/NW MODULES
-# GENERIC CLASSES
 # CONSTANTS
+class FIELD(StrEnum):
+    
+    '''Collects all the column names used by RLDataFrameFactory.'''
+    
+    MAJOR = "MAJOR"
+    MINOR = "MINOR"
+    PATCH = "PATCH"
+    BUILD = "BUILD"
+    COMPANY_NAME = "COMPANY_NAME"
+    FILE_DESCRIPTION = "FILE_DESCRIPTION"
+    FILE_VERSION = "FILE_VERSION"
+    LEGAL_COPYRIGHT = "LEGAL_COPYRIGHT"
+    ORIGINAL_FILENAME = "ORIGINAL_FILENAME"
+    PRODUCT_NAME = "PRODUCT_NAME"
+
 # STATIC CLASSES
 class _MessageCollectionVersionInfoFileCreator():
 
@@ -116,16 +131,16 @@ class VersionInfoFileCreator:
         major, minor, patch, build = self.__tokenize(file_version)
 
         content : str = self.__create_template()        
-        content = content.replace('MAJOR', str(major))
-        content = content.replace('MINOR', str(minor))
-        content = content.replace('PATCH', str(patch))
-        content = content.replace('BUILD', str(build))
-        content = content.replace('COMPANY_NAME', company_name)
-        content = content.replace('FILE_DESCRIPTION', file_description)
-        content = content.replace('FILE_VERSION', file_version)
-        content = content.replace('LEGAL_COPYRIGHT', legal_copyright)
-        content = content.replace('ORIGINAL_FILENAME', original_filename)
-        content = content.replace('PRODUCT_NAME', product_name)
+        content = content.replace(FIELD.MAJOR, str(major))
+        content = content.replace(FIELD.MINOR, str(minor))
+        content = content.replace(FIELD.PATCH, str(patch))
+        content = content.replace(FIELD.BUILD, str(build))
+        content = content.replace(FIELD.COMPANY_NAME, company_name)
+        content = content.replace(FIELD.FILE_DESCRIPTION, file_description)
+        content = content.replace(FIELD.FILE_VERSION, file_version)
+        content = content.replace(FIELD.LEGAL_COPYRIGHT, legal_copyright)
+        content = content.replace(FIELD.ORIGINAL_FILENAME, original_filename)
+        content = content.replace(FIELD.PRODUCT_NAME, product_name)
         
         return content
 class VersionInfoFileWriter:
