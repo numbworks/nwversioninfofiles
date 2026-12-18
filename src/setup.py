@@ -13,9 +13,7 @@ if __name__ == "__main__":
         author = PROJECT_AUTHOR,
         url = PROJECT_URL,
         py_modules = [ LIBRARY_NAME, CLI_NAME, "setupinfo" ],
-        install_requires = [ 
-            "pyinstaller>=6.11.1"
-        ],
+        install_requires = [ ],
         python_requires = ">=3.12",
         license = "MIT",
         entry_points = {

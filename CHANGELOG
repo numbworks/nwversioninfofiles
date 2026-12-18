@@ -1,3 +1,12 @@
+v2.1.0
+- Application:
+	- Feature: removed PyInstaller dependency and replaced with internal parser/verifier.
+- Maintenance:
+	- Moved nw dependencies from git to pypi.
+	- Added SeeAlso-responsibleai, SeeAlso-nwpublishers.
+- Documentation:
+	- Feature: updated to v2.1.0.
+
 v2.0.1
 - Application:
 	- Feature: added support for mini banner.

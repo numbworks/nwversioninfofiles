@@ -16,8 +16,6 @@ RUN apt update; \
 
 
 # --- PROJECT DEPENDENCIES --- #
-RUN pip install pyinstaller==6.11.1
-
 
 # --- NWBUILDER COMMAND --- #
 COPY . /workspace
@@ -51,7 +49,6 @@ RUN --mount=type=cache,target=/root/.ccache \
         --noinclude-unittest-mode=nofollow \
         --noinclude-pytest-mode=nofollow \
 		--noinclude-setuptools-mode=nofollow \
-		--include-package=PyInstaller \
         --lto=no \
         "${CLI_NAME}.py" && \
     cd /output && \
