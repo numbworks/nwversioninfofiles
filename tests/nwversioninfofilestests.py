@@ -204,8 +204,7 @@ class VersionInfoFileVerifierTestCase(unittest.TestCase):
         expected_status : bool = True
         expected_message : str = "The provided Version Info File ('test_folder/version_info_file.txt') is compliant."
 
-        with patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_windows", return_value = True), \
-             patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__load_vinf_content", return_value = "VSVersionInfo()"), \
+        with patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__load_vinf_content", return_value = "VSVersionInfo()"), \
              patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_vinf", return_value = True):
 
             # Act            
@@ -221,8 +220,7 @@ class VersionInfoFileVerifierTestCase(unittest.TestCase):
         expected_status : bool = False
         expected_message : str = "The provided Version Info File ('test_folder/version_info_file.txt') is not compliant."
 
-        with patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_windows", return_value = True), \
-             patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__load_vinf_content", return_value = "InvalidContent"), \
+        with patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__load_vinf_content", return_value = "InvalidContent"), \
              patch.object(self.vinf_verifier, "_VersionInfoFileVerifier__is_vinf", return_value = False):
 
             # Act
@@ -231,23 +229,6 @@ class VersionInfoFileVerifierTestCase(unittest.TestCase):
             # Assert
             self.assertEqual(expected_status, actual)
             self.assertEqual(self.vinf_verifier.messages[0], expected_message)
-    def test_tryverify_shouldreturnfalseandaddmessage_whennotonwindows(self) -> None:
-
-        # Arrange
-        file_path : str = "test/version_info.txt"      
-        vinf_verifier : VersionInfoFileVerifier = VersionInfoFileVerifier()
-
-        expected_status : bool = False
-        expected_message : str = "This library is not running on Windows, the verification is not possible."
-
-        with patch.object(vinf_verifier, "_VersionInfoFileVerifier__is_windows", return_value = False):
-
-            # Act
-            actual : bool = vinf_verifier.try_verify(file_path = file_path)
-
-            # Assert
-            self.assertEqual(expected_status, actual)
-            self.assertEqual(vinf_verifier.messages[0], expected_message)
 
 # MAIN
 if __name__ == "__main__":
