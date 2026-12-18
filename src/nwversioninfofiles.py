@@ -43,13 +43,6 @@ class _MessageCollectionVersionInfoFileVerifier():
     @staticmethod
     def provided_vinf_not_compliant(file_path : str, e : Exception) -> str:
         return f"The provided Version Info File ('{file_path}') is not compliant with PyInstaller ('{e}')."
-class _MessageCollection(
-        _MessageCollectionVersionInfoFileCreator,
-        _MessageCollectionVersionInfoFileWriter,
-        _MessageCollectionVersionInfoFileVerifier
-):
-
-    '''Collects all the messages used for logging and for the exceptions.'''
 
 # CLASSES
 class VersionInfoFileCreator:
@@ -107,7 +100,7 @@ class VersionInfoFileCreator:
         elif len(tokens) == 4:
             return (int(tokens[0]), int(tokens[1]), int(tokens[2]), int(tokens[3]))
         else:
-            raise ValueError(_MessageCollection.provided_file_version_invalid(file_version))
+            raise ValueError(_MessageCollectionVersionInfoFileCreator.provided_file_version_invalid(file_version))
     
     def create(
         self,
@@ -158,13 +151,13 @@ class VersionInfoFileWriter:
             with open(output_path, 'w', encoding='utf-8') as f:
                 f.write(content)
             
-            self.__messages.append(_MessageCollection.provided_vinf_successfully_written(output_path))
+            self.__messages.append(_MessageCollectionVersionInfoFileWriter.provided_vinf_successfully_written(output_path))
 
             return True
             
         except Exception as e:
 
-            self.__messages.append(_MessageCollection.provided_vinf_not_written(output_path, e))
+            self.__messages.append(_MessageCollectionVersionInfoFileWriter.provided_vinf_not_written(output_path, e))
             
             return False
 class VersionInfoFileVerifier:
@@ -197,7 +190,7 @@ class VersionInfoFileVerifier:
 
         if not self.__is_windows():
             
-            self.__messages.append(_MessageCollection.this_library_not_running_on_windows())
+            self.__messages.append(_MessageCollectionVersionInfoFileVerifier.this_library_not_running_on_windows())
             
             return False
         
@@ -206,13 +199,13 @@ class VersionInfoFileVerifier:
             from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file    # type: ignore
             load_version_info_from_text_file(file_path)
             
-            self.__messages.append(_MessageCollection.provided_vinf_compliant(file_path))
+            self.__messages.append(_MessageCollectionVersionInfoFileVerifier.provided_vinf_compliant(file_path))
 
             return True
         
         except Exception as e:
 
-            self.__messages.append(_MessageCollection.provided_vinf_not_compliant(file_path, e))            
+            self.__messages.append(_MessageCollectionVersionInfoFileVerifier.provided_vinf_not_compliant(file_path, e))            
 
             return False
 
