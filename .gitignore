@@ -128,5 +128,6 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# nwtraderaanalytics
-deploy.json
+# nwpublishers
+TESTPYPI_API_KEY.txt
+PYPI_API_KEY.txt
