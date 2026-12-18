@@ -2,7 +2,7 @@
 
 # --- CONFIGURATION ---
 PROJECT_NAME="nwversioninfofiles"
-PROJECT_VERSION="2.0.1"
+PROJECT_VERSION="2.1.0"
 PROJECT_ALIAS="nwvinf"
 CLI_NAME="nwversioninfofilescli"
 
