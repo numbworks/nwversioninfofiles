@@ -117,7 +117,6 @@ RUN FILENAME="${PROJECT_ALIAS}-v${PROJECT_VERSION}-win64" && \
             --specpath '$(winepath -w "${TMPDIR}/spec")' \
             --exclude-module pkg_resources \
             --hidden-import ${PROJECT_NAME} \
-            --hidden-import PyInstaller.utils.win32.versioninfo \
             '${WIN_ENTRY}' \
     " && \
     zip -9 -j "/output/${FILENAME}.zip" "/output/${PROJECT_ALIAS}.exe" && \
