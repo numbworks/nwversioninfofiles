@@ -62,10 +62,6 @@ class _MessageCollectionAsciiBannerManager():
     @staticmethod
     def provided_version_empty_whitespace() -> str:
         return "The provided 'version' is empty or whitespace."
-class _MessageCollection(
-        _MessageCollectionAsciiBannerManager):
-
-    '''Collects all the messages used for logging and for the exceptions.'''
 
 # CLASSES
 class AsciiBannerManager:
@@ -83,7 +79,7 @@ class AsciiBannerManager:
         """Validates the provided 'version'."""
 
         if not version or not version.strip():
-            raise ValueError(_MessageCollection.provided_version_empty_whitespace())
+            raise ValueError(_MessageCollectionAsciiBannerManager.provided_version_empty_whitespace())
     def __create_figlet(self) -> tuple:
         
         """Returns a tuple containing the figlet and its width."""

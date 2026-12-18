@@ -5,13 +5,27 @@ Alias: nwvinf
 '''
 
 # GLOBAL MODULES
-import platform
 import os
+from enum import StrEnum
 from typing import Tuple
 
 # LOCAL/NW MODULES
-# GENERIC CLASSES
 # CONSTANTS
+class FIELD(StrEnum):
+    
+    '''Collects all the column names used by RLDataFrameFactory.'''
+    
+    MAJOR = "MAJOR"
+    MINOR = "MINOR"
+    PATCH = "PATCH"
+    BUILD = "BUILD"
+    COMPANY_NAME = "COMPANY_NAME"
+    FILE_DESCRIPTION = "FILE_DESCRIPTION"
+    FILE_VERSION = "FILE_VERSION"
+    LEGAL_COPYRIGHT = "LEGAL_COPYRIGHT"
+    ORIGINAL_FILENAME = "ORIGINAL_FILENAME"
+    PRODUCT_NAME = "PRODUCT_NAME"
+
 # STATIC CLASSES
 class _MessageCollectionVersionInfoFileCreator():
 
@@ -39,19 +53,68 @@ class _MessageCollectionVersionInfoFileVerifier():
         return "This library is not running on Windows, the verification is not possible."
     @staticmethod
     def provided_vinf_compliant(file_path : str) -> str:
-        return f"The provided Version Info File ('{file_path}') is compliant with PyInstaller."
+        return f"The provided Version Info File ('{file_path}') is compliant."
     @staticmethod
-    def provided_vinf_not_compliant(file_path : str, e : Exception) -> str:
-        return f"The provided Version Info File ('{file_path}') is not compliant with PyInstaller ('{e}')."
-class _MessageCollection(
-        _MessageCollectionVersionInfoFileCreator,
-        _MessageCollectionVersionInfoFileWriter,
-        _MessageCollectionVersionInfoFileVerifier
-):
-
-    '''Collects all the messages used for logging and for the exceptions.'''
+    def provided_vinf_not_compliant(file_path : str) -> str:
+        return f"The provided Version Info File ('{file_path}') is not compliant."
 
 # CLASSES
+class _VSVersionInfo:
+
+    """Placeholder representation of PyInstaller's VSVersionInfo."""
+
+    def __init__(self, ffi: object = None, kids: list | None = None):
+        self.ffi = ffi
+        self.kids = kids or []
+class _FixedFileInfo:
+
+    """Placeholder representation of PyInstaller's FixedFileInfo."""
+
+    def __init__(
+        self,
+        filevers: tuple[int, int, int, int] = (0, 0, 0, 0),
+        prodvers: tuple[int, int, int, int] = (0, 0, 0, 0),
+        mask: int = 0x3f,
+        flags: int = 0x0,
+        OS: int = 0x40004,
+        fileType: int = 0x1,
+        subtype: int = 0x0,
+        date: tuple[int, int] = (0, 0)
+    ):
+        pass
+class _StringFileInfo:
+
+    """Placeholder representation of PyInstaller's StringFileInfo."""
+
+    def __init__(self, kids: list | None = None):
+        self.kids = kids or []
+class _StringTable:
+
+    """Placeholder representation of PyInstaller's StringTable."""
+
+    def __init__(self, name: str | None = None, kids: list | None = None):
+        self.name = name or ''
+        self.kids = kids or []
+class _StringStruct:
+
+    """Placeholder representation of PyInstaller's StringStruct."""
+
+    def __init__(self, name: str | None = None, val: str | None = None):
+        self.name = name or ''
+        self.val = val or ''
+class _VarFileInfo:
+
+    """Placeholder representation of PyInstaller's VarFileInfo."""
+
+    def __init__(self, kids: list | None = None):
+        self.kids = kids or []
+class _VarStruct:
+
+    """Placeholder representation of PyInstaller's VarStruct."""
+
+    def __init__(self, name: str | None = None, kids: list | None = None):
+        self.name = name or ''
+        self.kids = kids or []
 class VersionInfoFileCreator:
 
     '''Collects all the logic related to the creation of a Version Info File.'''
@@ -107,7 +170,7 @@ class VersionInfoFileCreator:
         elif len(tokens) == 4:
             return (int(tokens[0]), int(tokens[1]), int(tokens[2]), int(tokens[3]))
         else:
-            raise ValueError(_MessageCollection.provided_file_version_invalid(file_version))
+            raise ValueError(_MessageCollectionVersionInfoFileCreator.provided_file_version_invalid(file_version))
     
     def create(
         self,
@@ -123,16 +186,16 @@ class VersionInfoFileCreator:
         major, minor, patch, build = self.__tokenize(file_version)
 
         content : str = self.__create_template()        
-        content = content.replace('MAJOR', str(major))
-        content = content.replace('MINOR', str(minor))
-        content = content.replace('PATCH', str(patch))
-        content = content.replace('BUILD', str(build))
-        content = content.replace('COMPANY_NAME', company_name)
-        content = content.replace('FILE_DESCRIPTION', file_description)
-        content = content.replace('FILE_VERSION', file_version)
-        content = content.replace('LEGAL_COPYRIGHT', legal_copyright)
-        content = content.replace('ORIGINAL_FILENAME', original_filename)
-        content = content.replace('PRODUCT_NAME', product_name)
+        content = content.replace(FIELD.MAJOR, str(major))
+        content = content.replace(FIELD.MINOR, str(minor))
+        content = content.replace(FIELD.PATCH, str(patch))
+        content = content.replace(FIELD.BUILD, str(build))
+        content = content.replace(FIELD.COMPANY_NAME, company_name)
+        content = content.replace(FIELD.FILE_DESCRIPTION, file_description)
+        content = content.replace(FIELD.FILE_VERSION, file_version)
+        content = content.replace(FIELD.LEGAL_COPYRIGHT, legal_copyright)
+        content = content.replace(FIELD.ORIGINAL_FILENAME, original_filename)
+        content = content.replace(FIELD.PRODUCT_NAME, product_name)
         
         return content
 class VersionInfoFileWriter:
@@ -158,13 +221,13 @@ class VersionInfoFileWriter:
             with open(output_path, 'w', encoding='utf-8') as f:
                 f.write(content)
             
-            self.__messages.append(_MessageCollection.provided_vinf_successfully_written(output_path))
+            self.__messages.append(_MessageCollectionVersionInfoFileWriter.provided_vinf_successfully_written(output_path))
 
             return True
             
         except Exception as e:
 
-            self.__messages.append(_MessageCollection.provided_vinf_not_written(output_path, e))
+            self.__messages.append(_MessageCollectionVersionInfoFileWriter.provided_vinf_not_written(output_path, e))
             
             return False
 class VersionInfoFileVerifier:
@@ -179,42 +242,84 @@ class VersionInfoFileVerifier:
     def __init__(self) -> None:
         self.__messages : list[str] = []
 
-    def __is_windows(self) -> bool:
+    def __load_vinf_content(self, file_path : str) -> str:
 
-        '''Returns True if this package is running on Windows.'''
+        '''Loads and decodes the content of a Version Info File, supporting BOM and text encodings.'''
 
-        status : bool = (platform.system() == "Windows")
+        raw_data : bytes = b''
+
+        with open(file_path, 'rb') as fp:
+            raw_data = fp.read()
+
+        text : str = ''
         
-        return status
-    
+        if raw_data.startswith(b'\xef\xbb\xbf'):
+            text = raw_data[3:].decode('utf-8')
+            return text
+            
+        try:
+
+            text = raw_data.decode('utf-8')
+            
+            return text
+        
+        except UnicodeDecodeError:
+            
+            text = raw_data.decode('latin-1')
+
+            return text
+    def __is_vinf(self, content : str) -> bool:
+
+        '''Returns True if the provided content evaluates to a valid VSVersionInfo structure.'''
+
+        namespace : dict = {
+            'VSVersionInfo': _VSVersionInfo,
+            'FixedFileInfo': _FixedFileInfo,
+            'StringFileInfo': _StringFileInfo,
+            'StringTable': _StringTable,
+            'StringStruct': _StringStruct,
+            'VarFileInfo': _VarFileInfo,
+            'VarStruct': _VarStruct
+        }
+
+        try:
+
+            info : object = eval(content, {"__builtins__": None}, namespace)
+            is_valid : bool = isinstance(info, _VSVersionInfo)
+            
+            return is_valid
+        
+        except Exception:
+            
+            return False
+
     def try_verify(self, file_path: str) -> bool:
 
         '''
-            Returns True if the provided Version Info File can be successfully parsed by PyInstaller.
+            Returns True if the provided Version Info File can be successfully parsed.
 
-            Returns False if the library isn't running on Windows or if the Version Info File is not compliant with PyInstaller.
+            Returns False if the Version Info File is not compliant or an exception is raised.
         '''
 
-        if not self.__is_windows():
-            
-            self.__messages.append(_MessageCollection.this_library_not_running_on_windows())
-            
-            return False
-        
         try:
 
-            from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file    # type: ignore
-            load_version_info_from_text_file(file_path)
+            content : str = self.__load_vinf_content(file_path)
+            is_valid_file : bool = self.__is_vinf(content)
             
-            self.__messages.append(_MessageCollection.provided_vinf_compliant(file_path))
-
-            return True
-        
+            if is_valid_file:
+                
+                self.__messages.append(_MessageCollectionVersionInfoFileVerifier.provided_vinf_compliant(file_path))           
+                return True
+            
+            else:
+                
+                self.__messages.append(_MessageCollectionVersionInfoFileVerifier.provided_vinf_not_compliant(file_path))    
+                return False
+            
         except Exception as e:
 
-            self.__messages.append(_MessageCollection.provided_vinf_not_compliant(file_path, e))            
-
-            return False
+                self.__messages.append(str(e))
+                return False
 
 # MAIN
 if __name__ == "__main__":

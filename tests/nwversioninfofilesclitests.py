@@ -11,7 +11,8 @@ from unittest.mock import MagicMock, Mock, patch
 import sys, os
 sys.path.append(os.path.dirname(__file__).replace('tests', 'src'))
 from nwversioninfofiles import VersionInfoFileCreator, VersionInfoFileWriter, VersionInfoFileVerifier
-from nwversioninfofilescli import APFactory, CLIManager, CLISTRING, AsciiBannerManager, _MessageCollection, TerminalWindowManager
+from nwversioninfofilescli import APFactory, CLIManager, CLISTRING, AsciiBannerManager, TerminalWindowManager
+from nwversioninfofilescli import _MessageCollectionAsciiBannerManager, _MessageCollectionAsciiBannerManager
 
 # SUPPORT METHODS
 # TEST CLASSES
@@ -24,7 +25,7 @@ class AsciiBannerManagerTestCase(unittest.TestCase):
         with self.assertRaises(ValueError) as context:
             AsciiBannerManager()._AsciiBannerManager__validate(version = None) # type: ignore
 
-        self.assertEqual(_MessageCollection.provided_version_empty_whitespace(), str(context.exception))
+        self.assertEqual(_MessageCollectionAsciiBannerManager.provided_version_empty_whitespace(), str(context.exception))
     def test_validate_shouldraisevalueerror_whenversioniswhitespace(self) -> None:
 
         # Arrange
@@ -34,7 +35,7 @@ class AsciiBannerManagerTestCase(unittest.TestCase):
         with self.assertRaises(ValueError) as context:
             AsciiBannerManager()._AsciiBannerManager__validate(version = version) # type: ignore
 
-        self.assertEqual(_MessageCollection.provided_version_empty_whitespace(), str(context.exception))
+        self.assertEqual(_MessageCollectionAsciiBannerManager.provided_version_empty_whitespace(), str(context.exception))
     def test_createfiglet_shouldreturnexpectedmaxlength_wheninvoked(self) -> None:
 
         # Arrange
